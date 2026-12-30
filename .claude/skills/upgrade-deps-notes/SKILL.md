@@ -23,7 +23,6 @@ The general process is in the `upgrade-deps` skill. These are the extra steps fo
 
 ## Held versions
 
-- `vite` stays on `~8.3`. With 8.4.6, the first page load after a dependency change hangs on the loading fallback in `movie-app` until it is refreshed ("504 Outdated Optimize Dep"). The board page in `trellix-relay` already did this on 8.2. To retest, delete `node_modules/.vite` in the app, start the dev server, and load `/movie/lady_bird` directly.
 - `vite-plugin-relay` stays on `~2.1`. 2.2 uses Babel 8, but `vite-plugin-babel` needs Babel 7, and pnpm then installs 8 for both.
 
 ## movie-app

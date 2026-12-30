@@ -22,5 +22,10 @@ export default defineConfig(({ command }) => ({
     }),
   ],
   resolve: { tsconfigPaths: true },
+  // Find the dependencies of every route when the dev server starts. If they're
+  // found during the first page load instead, it can hang until refreshed.
+  optimizeDeps: {
+    entries: ["app/root.tsx", "app/routes/*.tsx"],
+  },
   ssr: command === "build" ? { noExternal: /(relay)/ } : {},
 }));
