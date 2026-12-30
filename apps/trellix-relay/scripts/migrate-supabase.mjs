@@ -4,6 +4,6 @@ import { $, question } from "zx";
 
 const name = snakeCase(await question("Migration name: "));
 
-await $`supabase start -x storage-api,imgproxy,inbucket,edge-runtime,logflare,vector,pg_prove`;
+await $`supabase start -x storage-api,imgproxy,mailpit,edge-runtime,logflare,vector,pg_prove`;
 
 $`supabase db diff -f ${name}`;

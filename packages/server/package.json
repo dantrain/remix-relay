@@ -48,9 +48,9 @@
   "devDependencies": {
     "@remix-relay/eslint-config": "workspace:*",
     "@remix-relay/typescript-config": "workspace:*",
-    "@types/node": "^26.2.0",
-    "eslint": "^10.8.1",
-    "graphql": "^17.0.2",
+    "@types/node": "^22.20.8",
+    "eslint": "^10.17.0",
+    "graphql": "^17.2.0",
     "jiti": "^2.7.0",
     "relay-runtime": "^21.0.1",
     "tsup": "^8.5.1",

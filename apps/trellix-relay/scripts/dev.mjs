@@ -12,7 +12,7 @@ process.on("SIGTERM", exit);
 process.on("SIGINT", exit);
 process.on("uncaughtException", exit);
 
-await $`supabase start -x storage-api,imgproxy,inbucket,edge-runtime,logflare,vector`;
+await $`supabase start -x storage-api,imgproxy,mailpit,edge-runtime,logflare,vector`;
 
 const supabaseParams = JSON.parse(
   (await $`supabase status -o json`.quiet()).stdout,

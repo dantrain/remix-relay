@@ -37,7 +37,7 @@ export function useSubscribe<T extends OperationType>(
   /* eslint-enable react-hooks/refs */
 
   return useSubscription<T>(
-    // eslint-disable-next-line react-compiler/react-compiler, react-hooks/exhaustive-deps, react-hooks/use-memo
+    // eslint-disable-next-line react-hooks/exhaustive-deps, react-hooks/use-memo
     useMemo(() => config, [signalRef.current + windowVisibleSignal]),
     requestSubscriptionFn,
   );

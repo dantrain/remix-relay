@@ -20,5 +20,3 @@ peerDependencyRules:
     eslint: '10'
     # @react-router/cloudflare still asks for the v4 types.
     '@cloudflare/workers-types': '5'
-patchedDependencies:
-  '@apollo/server@5.5.1': patches/@apollo__server@5.5.1.patch
