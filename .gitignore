@@ -55,6 +55,7 @@ vite.config.ts.*
 # TypeScript
 *.tsbuildinfo
 
-# Ignoring Claude for now
-.claude
-CLAUDE.md
+# Claude
+.claude/*
+!.claude/skills/
+CLAUDE.local.md
