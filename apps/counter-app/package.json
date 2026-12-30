@@ -67,7 +67,7 @@
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "@types/ws": "^8.18.2",
-    "babel-plugin-react-compiler": "19.1.0-rc.3",
+    "babel-plugin-react-compiler": "1.0.0",
     "eslint": "^10.17.0",
     "jiti": "^2.7.0",
     "supabase": "2.122.1",
