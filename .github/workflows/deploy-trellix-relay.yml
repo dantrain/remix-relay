@@ -1,0 +1,36 @@
+name: Deploy trellix-relay
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/deploy-trellix-relay.yml
+      - apps/trellix-relay/**
+      - packages/**
+      - patches/**
+      - package.json
+      - pnpm-lock.yaml
+      - pnpm-workspace.yaml
+      - turbo.json
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency: ${{ github.workflow }}
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/setup@v3
+        with:
+          runtime: node@22
+          cache: true
+          require-lockfile: true
+      - uses: superfly/flyctl-actions/setup-flyctl@v1
+      - run: pnpm --filter trellix-relay run deploy
+        env:
+          FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}

@@ -8,10 +8,10 @@ user-invocable: false
 
 The general process is in the `upgrade-deps` skill. These are the extra steps for this repo.
 
-## Dockerfile lockfile
+## trellix-relay image
 
-- `trellix-relay` has its own committed `pnpm-lock.yaml` and `patches/` for its Dockerfile build, which nothing in lint/typecheck/build covers -- it only fails at `fly deploy`. Once the root dependencies are settled, sync any changed or deleted patches from `patches/`, match the `patchedDependencies` block in its `Dockerfile` to the root `pnpm-workspace.yaml`, then run `pnpm run make-dedicated-lockfile` in `apps/trellix-relay` (it exits non-zero on the private workspace packages, which is expected, and still writes the lockfile).
-- Don't verify that with a local `docker build` -- heredocs need BuildKit, buildx isn't installed, and the legacy builder writes an empty `pnpm-workspace.yaml` that hides the errors you're looking for. Instead copy the app's `package.json` (minus `workspace:` lines), `pnpm-lock.yaml` and `patches/` to a temp dir with the Dockerfile's `pnpm-workspace.yaml`, run `pnpm install --prod --frozen-lockfile`, and grep the installed package to confirm each patch applied.
+- `trellix-relay` installs its production dependencies again in its Docker image, from a lockfile, patches and pnpm settings that `scripts/deploy.mjs` generates from the root ones. Nothing in lint/typecheck/build covers that. Check it with `pnpm run deploy --build-only` in `apps/trellix-relay`, which builds the image on Fly without releasing it.
+- Keep `NODE_VERSION` in its `Dockerfile` within the root `engines` range.
 
 ## counter-app
 
