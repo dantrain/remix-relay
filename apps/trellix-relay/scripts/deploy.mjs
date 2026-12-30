@@ -1,5 +1,5 @@
 /* eslint-disable turbo/no-undeclared-env-vars */
-// Builds the app and deploys it to Fly. Arguments are passed on to `fly deploy`.
+// Builds the app and deploys it to Fly. Arguments are passed on to `flyctl deploy`.
 import os from "node:os";
 import { $, fs, path, YAML } from "zx";
 
@@ -63,7 +63,7 @@ try {
     YAML.stringify(settings),
   );
 
-  await $`fly deploy ${contextDir} --remote-only ${process.argv.slice(2)}`;
+  await $`flyctl deploy ${contextDir} --remote-only ${process.argv.slice(2)}`;
 } finally {
   await fs.remove(contextDir);
 }
