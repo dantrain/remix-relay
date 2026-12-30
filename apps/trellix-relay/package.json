@@ -93,7 +93,7 @@
     "@types/ws": "^8.18.1",
     "babel-plugin-react-compiler": "19.1.0-rc.3",
     "drizzle-kit": "^0.31.10",
-    "eslint": "^10.8.1",
+    "eslint": "^10.17.0",
     "jiti": "^2.7.0",
     "supabase": "2.113.0",
     "tailwind-scrollbar": "^4.0.2",

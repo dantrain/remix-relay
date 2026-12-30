@@ -12,17 +12,17 @@
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "@remix-relay/typescript-config": "workspace:*",
-    "eslint": "^10.8.1",
-    "eslint-config-prettier": "^10.1.8",
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.2.0",
     "eslint-plugin-jsx-a11y": "^6.10.2",
     "eslint-plugin-only-warn": "^1.2.1",
     "eslint-plugin-react": "^7.37.5",
     "eslint-plugin-react-compiler": "19.1.0-rc.2",
     "eslint-plugin-react-hooks": "^7.1.1",
-    "eslint-plugin-turbo": "^2.10.9",
-    "globals": "^17.9.0",
+    "eslint-plugin-turbo": "^2.11.18",
+    "globals": "^17.15.1",
     "jiti": "^2.7.0",
     "typescript": "~6.0.3",
-    "typescript-eslint": "^8.66.0"
+    "typescript-eslint": "^8.79.0"
   }
 }
