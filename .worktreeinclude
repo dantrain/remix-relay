@@ -1,0 +1,2 @@
+/apps/*/.env
+/apps/movie-app/.wrangler/state/
