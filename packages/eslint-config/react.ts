@@ -6,15 +6,12 @@ import globals from "globals";
 import tseslint from "typescript-eslint";
 import baseConfig from "./base.js";
 
-const pluginReactCompiler = await import("eslint-plugin-react-compiler");
-
 export default [
   ...baseConfig,
   ...tseslint.configs.recommended,
   pluginReact.configs.flat.recommended,
   pluginReact.configs.flat["jsx-runtime"],
   pluginJsxA11y.flatConfigs.recommended,
-  pluginReactCompiler.configs.recommended,
   {
     languageOptions: {
       ...pluginReact.configs.flat.recommended?.languageOptions,
