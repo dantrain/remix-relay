@@ -5,11 +5,9 @@
   "type": "module",
   "scripts": {
     "build": "zx ./scripts/build.mjs",
-    "deploy": "fly deploy",
     "dev": "zx ./scripts/dev.mjs",
     "generate-types": "supabase gen types typescript --project-id sircazunpagzuyjbvzov > server/__generated__/database.types.ts",
     "lint": "eslint . --max-warnings 0",
-    "make-dedicated-lockfile": "make-dedicated-lockfile || true",
     "start": "NODE_ENV=production node ./build/server/index.js",
     "start-local": "dotenvx run --env NODE_ENV=production -- node ./build/server/index.js",
     "typecheck": "tsc -b --noEmit",
@@ -55,7 +53,6 @@
   "devDependencies": {
     "@ast-grep/napi": "^0.45.1",
     "@dotenvx/dotenvx": "^2.20.1",
-    "@pnpm/make-dedicated-lockfile": "^1000.0.41",
     "@react-router/dev": "^8.3.0",
     "@react-router/fs-routes": "^8.3.0",
     "@remix-relay/eslint-config": "workspace:*",
