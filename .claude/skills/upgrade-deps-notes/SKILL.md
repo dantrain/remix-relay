@@ -19,7 +19,7 @@ The general process is in the `upgrade-deps` skill. These are the extra steps fo
 
 ## Local Supabase
 
-- Don't run the `stop` script in `apps/trellix-relay` to clean up. It deletes the local database, and the volumes of another Supabase project called `web`. Use `pnpm exec supabase stop` there instead, which keeps the data.
+- To clean up after the dev servers, run `pnpm run stop` in `apps/trellix-relay`. It stops the local Supabase and keeps its data.
 
 ## Held versions
 
