@@ -21,4 +21,4 @@ peerDependencyRules:
     # @react-router/cloudflare still asks for the v4 types.
     '@cloudflare/workers-types': '5'
 patchedDependencies:
-  '@apollo/server@5.5.1': patches/@apollo__server@5.5.1.patch
+  '@apollo/server@5.5.5': patches/@apollo__server@5.5.5.patch
