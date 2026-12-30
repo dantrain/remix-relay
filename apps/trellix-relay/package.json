@@ -15,7 +15,7 @@
     "start": "NODE_ENV=production node ./build/server/index.js",
     "start-local": "dotenvx run --env NODE_ENV=production -- node ./build/server/index.js",
     "stop": "zx ./scripts/stop.mjs",
-    "typecheck": "tsc -b --noEmit",
+    "typecheck": "react-router typegen && tsc -b --noEmit",
     "write-graphql-schema": "tsx ./scripts/write-graphql-schema.ts"
   },
   "dependencies": {

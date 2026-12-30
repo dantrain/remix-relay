@@ -10,7 +10,7 @@
     "lint": "eslint . --max-warnings 0",
     "start": "NODE_ENV=production node ./build/server/index.js",
     "start-local": "dotenvx run --env NODE_ENV=production -- node ./build/server/index.js",
-    "typecheck": "tsc -b --noEmit",
+    "typecheck": "react-router typegen && tsc -b --noEmit",
     "write-graphql-schema": "tsx ./scripts/write-graphql-schema.ts"
   },
   "dependencies": {
