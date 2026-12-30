@@ -25,10 +25,12 @@ try {
     await fs.copy(path.join(appDir, name), path.join(contextDir, name));
   }
 
-  await fs.copy(
-    path.join(rootDir, "patches"),
-    path.join(contextDir, "patches"),
-  );
+  const patchesDir = path.join(rootDir, "patches");
+
+  // The folder only exists while a dependency is patched.
+  if (await fs.pathExists(patchesDir)) {
+    await fs.copy(patchesDir, path.join(contextDir, "patches"));
+  }
 
   const manifest = await fs.readJson(path.join(appDir, "package.json"));
   const lockfile = await readRootYaml("pnpm-lock.yaml");
