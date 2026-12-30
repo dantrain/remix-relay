@@ -14,7 +14,7 @@
     "migrate:prod": "wrangler d1 migrations apply DB --remote",
     "seed:local": "tsx ./scripts/seed.ts",
     "start": "wrangler dev",
-    "typecheck": "tsc -b --noEmit",
+    "typecheck": "react-router typegen && tsc -b --noEmit",
     "typegen": "wrangler types --include-runtime=false",
     "write-graphql-schema": "tsx ./scripts/write-graphql-schema.ts"
   },
