@@ -5,5 +5,5 @@ export default defineConfig({
   outDir: "build/server",
   format: "esm",
   splitting: false,
-  external: ["lightningcss"],
+  external: ["vite"],
 });
